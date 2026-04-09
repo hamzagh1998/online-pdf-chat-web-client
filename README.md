@@ -1,30 +1,41 @@
-# React + TypeScript + Vite
+# online-pdf-chat-web-client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Vite/React frontend for the online PDF chat app.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json', './tsconfig.app.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```bash
+npm ci
+npm run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Production endpoint config
+
+The production frontend is built with:
+
+- `VITE_REACT_APP_API_BASE_PROD_URL=http://vps-23dedd20.vps.ovh.net:4000`
+- `VITE_REACT_APP_WS_BASE_PROD_URL=ws://vps-23dedd20.vps.ovh.net:4000/conversation/messages`
+
+## Docker
+
+This repo builds into a static Nginx image for the VPS deployment stack.
+
+```bash
+docker build \
+  --build-arg VITE_REACT_APP_API_BASE_PROD_URL=http://vps-23dedd20.vps.ovh.net:4000 \
+  --build-arg VITE_REACT_APP_WS_BASE_PROD_URL=ws://vps-23dedd20.vps.ovh.net:4000/conversation/messages \
+  -t online-pdf-chat-web-client .
+```
+
+## GitHub Actions deployment
+
+This repo deploys the client service on pushes to `main`.
+
+Required GitHub repository secrets:
+
+- `VPS_HOST`
+- `VPS_USER`
+- `VPS_SSH_KEY`
+- `VPS_PORT` (optional, defaults to `22`)
+- `SERVER_REPO_DIR` (example: `/home/anby/apps/online-pdf-chat-web-server`)
+- `CLIENT_REPO_DIR` (example: `/home/anby/apps/online-pdf-chat-web-client`)
